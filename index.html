@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welmo Creations — Waleed Elhaty · Dental Motion Designer</title>
+<meta name="description" content="Welmo Creations by Waleed Elhaty — dental motion design. Veneers, smile makeovers and case documentation, presented with precision.">
+<link rel="icon" href="logo-w.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* palette sampled from the Welmo logo */
+    --ink:#040e1c;        /* deepest shadow of the W */
+    --navy:#03253a;       /* W body */
+    --teal:#0c4258;       /* W highlight */
+    --steel:#6b7e8e;      /* wall mid-tone */
+    --mist:#acb6c3;       /* wall light */
+    --ice:#e4ebf1;        /* wall highlight */
+    --text:#dfe6ec;
+    --muted:#8fa0ae;
+    --line:rgba(172,182,195,.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:Inter,system-ui,sans-serif;color:var(--text);line-height:1.65;
+    background:
+      radial-gradient(1200px 700px at 85% -10%, rgba(12,66,88,.55), transparent 60%),
+      radial-gradient(900px 600px at -10% 40%, rgba(12,66,88,.35), transparent 60%),
+      linear-gradient(180deg, var(--navy) 0%, var(--ink) 55%, #020a14 100%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+  }
+  /* soft diagonal light beams like the logo photo */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:repeating-linear-gradient(120deg, transparent 0 140px, rgba(228,235,241,.025) 140px 260px, transparent 260px 420px);
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1180px,90vw);margin:0 auto;position:relative;z-index:1}
+  h1,h2,h3,.brand{font-family:Montserrat,sans-serif}
+  .eyebrow{font-family:Montserrat,sans-serif;font-size:.72rem;letter-spacing:.42em;text-transform:uppercase;color:var(--mist)}
+  .rule{display:block;width:90px;height:1px;background:var(--mist);opacity:.6;margin:18px 0 28px}
+
+  /* nav */
+  header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s, backdrop-filter .4s, border-color .4s;border-bottom:1px solid transparent}
+  header.scrolled{background:rgba(4,14,28,.72);backdrop-filter:blur(14px);border-color:var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:400;letter-spacing:.38em;font-size:.95rem}
+  .brand img{height:30px;width:auto}
+  .links{display:flex;gap:34px;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .links a{position:relative;transition:color .3s}
+  .links a::after{content:"";position:absolute;left:0;bottom:-6px;height:1px;width:0;background:var(--ice);transition:width .35s}
+  .links a:hover{color:var(--ice)} .links a:hover::after{width:100%}
+  .menu-btn{display:none;background:none;border:0;color:var(--text);font-size:1.5rem;cursor:pointer}
+
+  /* hero */
+  .hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:120px 0 80px;position:relative}
+  .hero-mark{width:min(300px,55vw);filter:drop-shadow(0 30px 60px rgba(0,0,0,.55));opacity:0;transform:translateY(24px);animation:rise 1.4s .2s cubic-bezier(.2,.7,.2,1) forwards}
+  .hero h1{font-weight:300;letter-spacing:.55em;font-size:clamp(2.2rem,6vw,4.4rem);margin:34px 0 6px;padding-left:.55em;opacity:0;animation:rise 1.2s .6s cubic-bezier(.2,.7,.2,1) forwards}
+  .hero .tag{letter-spacing:.5em;font-size:clamp(.65rem,1.3vw,.85rem);color:var(--mist);text-transform:uppercase;padding-left:.5em;opacity:0;animation:rise 1.2s .9s forwards}
+  .hero .who{margin-top:46px;color:var(--muted);font-size:.95rem;opacity:0;animation:rise 1.2s 1.2s forwards}
+  .hero .who strong{color:var(--ice);font-weight:500}
+  .scroll-cue{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);width:1px;height:60px;background:linear-gradient(var(--mist),transparent);animation:cue 2.2s infinite}
+  @keyframes rise{to{opacity:1;transform:none}}
+  @keyframes cue{0%{opacity:0;transform:translate(-50%,-10px)}50%{opacity:1}100%{opacity:0;transform:translate(-50%,14px)}}
+
+  section{padding:120px 0;position:relative}
+  .section-head h2{font-weight:700;font-size:clamp(2rem,4.5vw,3.4rem);letter-spacing:.02em;text-transform:uppercase}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1fr 1.25fr;gap:70px;align-items:center}
+  .about-visual{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:4/5;background:url(logo-wall.jpg) center/cover}
+  .about-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(4,14,28,.85))}
+  .about-visual span{position:absolute;left:24px;bottom:22px;z-index:1;font-family:Montserrat;font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;color:var(--ice)}
+  .about p{color:#c2ccd5;font-size:1.06rem;margin-bottom:18px;font-weight:300}
+  .about p strong{color:var(--ice);font-weight:500}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:34px;border:1px solid var(--line)}
+  .facts div{background:rgba(4,14,28,.6);padding:20px 18px}
+  .facts b{display:block;font-family:Montserrat;font-weight:600;color:var(--ice);font-size:.95rem;margin-bottom:2px}
+  .facts small{color:var(--muted);font-size:.78rem;letter-spacing:.06em}
+
+  /* work */
+  .cases{display:grid;gap:90px;margin-top:60px}
+  .case{display:grid;gap:50px;align-items:center}
+  .case.wide{grid-template-columns:1fr}
+  .case.tall{grid-template-columns:minmax(260px,380px) 1fr}
+  .case.tall.flip{grid-template-columns:1fr minmax(260px,380px)}
+  .case.tall.flip .player{order:2}
+  .player{position:relative;border-radius:6px;overflow:hidden;background:#000;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px var(--line)}
+  .player video{display:block;width:100%;height:100%;object-fit:cover}
+  .wide .player{aspect-ratio:16/9}
+  .tall .player{aspect-ratio:9/16}
+  .play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(4,14,28,.05),rgba(4,14,28,.55));cursor:pointer;transition:opacity .4s;border:0;width:100%}
+  .play i{width:78px;height:78px;border-radius:50%;border:1px solid rgba(228,235,241,.7);display:grid;place-items:center;backdrop-filter:blur(6px);background:rgba(12,66,88,.35);transition:transform .35s, background .35s}
+  .play i::before{content:"";border-left:18px solid var(--ice);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+  .play:hover i{transform:scale(1.08);background:rgba(12,66,88,.7)}
+  .player.playing .play{opacity:0;pointer-events:none}
+  .case-info .num{font-family:Montserrat;font-weight:200;font-size:4.5rem;line-height:1;color:transparent;-webkit-text-stroke:1px var(--steel)}
+  .case-info h3{font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:600;margin:10px 0 6px;letter-spacing:.01em}
+  .case-info .type{color:var(--mist);font-size:.74rem;letter-spacing:.32em;text-transform:uppercase}
+  .case-info p{color:#b5c0ca;margin-top:20px;font-weight:300;max-width:52ch}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .chips span{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:6px 12px;border-radius:40px;color:var(--muted)}
+  .wide .case-info{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:end}
+  .wide .case-info p{margin-top:0}
+
+  /* services */
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+  .svc{border:1px solid var(--line);padding:34px 28px;border-radius:4px;background:linear-gradient(160deg,rgba(12,66,88,.25),rgba(4,14,28,.2));transition:transform .4s,border-color .4s}
+  .svc:hover{transform:translateY(-6px);border-color:rgba(172,182,195,.45)}
+  .svc h3{font-size:1.05rem;font-weight:600;letter-spacing:.06em;margin:16px 0 10px}
+  .svc p{color:#aab6c1;font-size:.93rem;font-weight:300}
+  .svc .ico{width:38px;height:38px;border:1px solid var(--mist);border-radius:50%;display:grid;place-items:center;font-family:Montserrat;font-size:.8rem;color:var(--ice)}
+
+  /* contact */
+  .contact{text-align:center;padding:140px 0 110px}
+  .contact h2{font-weight:300;letter-spacing:.12em;font-size:clamp(2rem,5vw,3.6rem);text-transform:uppercase}
+  .contact h2 b{font-weight:700}
+  .contact .lead{color:var(--muted);max-width:540px;margin:18px auto 50px}
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:900px;margin:0 auto}
+  .c-card{border:1px solid var(--line);border-radius:4px;padding:28px 20px;transition:background .35s,border-color .35s}
+  .c-card:hover{background:rgba(12,66,88,.35);border-color:rgba(172,182,195,.45)}
+  .c-card small{display:block;font-size:.68rem;letter-spacing:.35em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  .c-card span{font-family:Montserrat;font-weight:500;color:var(--ice);font-size:.98rem;word-break:break-word}
+  .btn{display:inline-block;margin-top:46px;padding:16px 38px;border:1px solid var(--ice);font-family:Montserrat;font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;transition:background .35s,color .35s}
+  .btn:hover{background:var(--ice);color:var(--ink)}
+
+  footer{border-top:1px solid var(--line);padding:30px 0;font-size:.78rem;color:var(--muted);position:relative;z-index:1}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  footer img{height:22px;opacity:.8}
+
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .links{position:fixed;inset:76px 0 auto 0;flex-direction:column;gap:0;background:rgba(4,14,28,.96);backdrop-filter:blur(14px);max-height:0;overflow:hidden;transition:max-height .4s}
+    .links a{padding:18px 5vw;border-bottom:1px solid var(--line)}
+    .links.open{max-height:400px}
+    .menu-btn{display:block}
+    .about,.case.tall,.case.tall.flip{grid-template-columns:1fr}
+    .case.tall .player{max-width:380px;margin:0 auto;width:100%}
+    .case.tall.flip .player{order:0}
+    .wide .case-info{grid-template-columns:1fr;gap:10px}
+    .services,.contact-grid{grid-template-columns:1fr}
+    .facts{grid-template-columns:1fr}
+    section{padding:90px 0}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.hero *{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <nav class="wrap">
+    <a href="#" class="brand"><img src="logo-w.svg" alt="Welmo logo">WELMO</a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <img class="hero-mark" src="logo-w.svg" alt="Welmo W mark with tooth">
+      <h1>WELMO</h1>
+      <div class="tag">Precision, Presented.</div>
+      <p class="who"><strong>Waleed Elhaty</strong> &nbsp;·&nbsp; Dental Motion Designer &nbsp;·&nbsp; Welmo Creations</p>
+    </div>
+    <span class="scroll-cue"></span>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap about">
+      <div class="about-visual reveal"><span>Welmo Creations</span></div>
+      <div class="reveal">
+        <div class="eyebrow">About Me</div>
+        <span class="rule"></span>
+        <div class="section-head"><h2>Dentist by training.<br>Designer by craft.</h2></div>
+        <span class="rule"></span>
+        <p>I'm <strong>Waleed Elhaty</strong>, a dental motion designer and the founder of <strong>Welmo Creations</strong>.</p>
+        <p>I graduated in dentistry from the <strong>British University in Egypt (BUE)</strong>, so I know what a clinician sees in every case: the shade match, the margins, the symmetry of a smile line. I turn that clinical detail into cinematic reels that show your work the way it deserves to be seen.</p>
+        <p>From veneers and full smile makeovers to step-by-step case documentation, every frame is built to earn patients' trust and show what you can do.</p>
+        <div class="facts">
+          <div><b>BUE</b><small>Dentistry Graduate</small></div>
+          <div><b>Motion</b><small>After Effects · Editing</small></div>
+          <div><b>Dental</b><small>Clinic-focused content</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Selected Work</div>
+        <span class="rule"></span>
+        <h2>Cases</h2>
+      </div>
+
+      <div class="cases">
+        <!-- CASE 01 — Golden Veneers (case 8 v23, 16:9) -->
+        <article class="case wide reveal">
+          <div class="player">
+            <video src="golden-veneers.mp4" poster="golden-veneers-poster.jpg" preload="metadata" playsinline controls></video>
+            <button class="play" aria-label="Play Golden Veneers reel"><i></i></button>
+          </div>
+          <div class="case-info">
+            <div>
+              <div class="num">01</div>
+              <div class="type">Veneers Case</div>
+              <h3>Golden Veneers</h3>
+            </div>
+            <div>
+              <p>A cinematic before-and-after reel of a veneers transformation. It highlights shade, shape and the final smile in a widescreen format made for clinic websites and YouTube.</p>
+              <div class="chips"><span>Veneers</span><span>16:9</span><span>Motion Design</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- CASE 02 — Smile Makeover (case 7 v16 Timeless, 9:16) -->
+        <article class="case tall reveal">
+          <div class="player">
+            <video src="smile-makeover.mp4" poster="smile-makeover-poster.jpg" preload="metadata" playsinline controls></video>
+            <button class="play" aria-label="Play Smile Makeover reel"><i></i></button>
+          </div>
+          <div class="case-info">
+            <div class="num">02</div>
+            <div class="type">Smile Makeover</div>
+            <h3>Smile Design</h3>
+            <p>A full smile makeover told as a vertical story. The patient's journey and final result are paced to music for Instagram Reels and TikTok.</p>
+            <div class="chips"><span>Smile Makeover</span><span>9:16 Reel</span><span>Sound Design</span></div>
+          </div>
+        </article>
+
+        <!-- CASE 03 — Endo Retreatment (case 6 v12, 9:16) -->
+        <article class="case tall flip reveal">
+          <div class="player">
+            <video src="endo-documentation.mp4" poster="endo-documentation-poster.jpg" preload="metadata" playsinline controls></video>
+            <button class="play" aria-label="Play Endo Retreatment reel"><i></i></button>
+          </div>
+          <div class="case-info">
+            <div class="num">03</div>
+            <div class="type">Case Documentation</div>
+            <h3>Endo Retreatment</h3>
+            <p>Clinical case documentation that turns an endodontic retreatment into a clear, step-by-step visual record. It is accurate enough for colleagues and simple enough for patients.</p>
+            <div class="chips"><span>Endodontics</span><span>Documentation</span><span>9:16 Reel</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">What I Do</div>
+        <span class="rule"></span>
+        <h2>Services</h2>
+      </div>
+      <div class="services">
+        <div class="svc reveal"><div class="ico">01</div><h3>Veneers &amp; Cosmetic Reels</h3><p>Before-and-after transformations with polished motion, typography and grading.</p></div>
+        <div class="svc reveal"><div class="ico">02</div><h3>Smile Makeover Stories</h3><p>Vertical reels that follow the patient's journey, built for social media reach.</p></div>
+        <div class="svc reveal"><div class="ico">03</div><h3>Case Documentation</h3><p>Clinically accurate step-by-step visuals for education, lectures and portfolios.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap reveal">
+      <div class="eyebrow">Let's work together</div>
+      <span class="rule" style="margin:18px auto 28px"></span>
+      <h2>Show your cases<br><b>with precision</b></h2>
+      <p class="lead">Have a case you want to turn into a reel? Send it over and let's present it the way it deserves.</p>
+      <div class="contact-grid">
+        <a class="c-card" href="mailto:welmocreations@gmail.com"><small>Email</small><span>welmocreations@gmail.com</span></a>
+        <a class="c-card" href="tel:+201020609296"><small>Phone</small><span>+20 102 060 9296</span></a>
+        <a class="c-card" href="https://wa.me/201020609296" target="_blank" rel="noopener"><small>WhatsApp</small><span>Message me</span></a>
+      </div>
+      <a class="btn" href="mailto:welmocreations@gmail.com?subject=New%20case%20for%20Welmo">Start a project</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="logo-w.svg" alt="Welmo">
+    <span>© <span id="yr"></span> Welmo Creations · Waleed Elhaty</span>
+    <span>Precision, Presented.</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const header = document.querySelector('header');
+  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 40), {passive:true});
+  document.querySelectorAll('.links a').forEach(a => a.onclick = () => document.querySelector('.links').classList.remove('open'));
+
+  // reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // custom play overlay; only one video plays at a time
+  const vids = [...document.querySelectorAll('.player video')];
+  document.querySelectorAll('.player').forEach(p => {
+    const v = p.querySelector('video');
+    p.querySelector('.play').onclick = () => v.play();
+    v.addEventListener('play', () => { p.classList.add('playing'); vids.forEach(o => o !== v && o.pause()); });
+    v.addEventListener('ended', () => p.classList.remove('playing'));
+  });
+</script>
+</body>
+</html>
