@@ -120,11 +120,12 @@
   .contact h2{font-weight:300;letter-spacing:.12em;font-size:clamp(2rem,5vw,3.6rem);text-transform:uppercase}
   .contact h2 b{font-weight:700}
   .contact .lead{color:var(--muted);max-width:540px;margin:18px auto 50px}
-  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:900px;margin:0 auto}
-  .c-card{border:1px solid var(--line);border-radius:4px;padding:28px 20px;transition:background .35s,border-color .35s}
+  .contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1100px;margin:0 auto}
+  @media (max-width:1100px){.contact-grid{grid-template-columns:repeat(2,1fr)}}
+  .c-card{border:1px solid var(--line);border-radius:4px;padding:28px 12px;transition:background .35s,border-color .35s}
   .c-card:hover{background:rgba(12,66,88,.35);border-color:rgba(172,182,195,.45)}
   .c-card small{display:block;font-size:.68rem;letter-spacing:.35em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
-  .c-card span{font-family:Montserrat;font-weight:500;color:var(--ice);font-size:.98rem;word-break:break-word}
+  .c-card span{font-family:Montserrat;font-weight:500;color:var(--ice);font-size:.9rem;white-space:nowrap}
   .btn{display:inline-block;margin-top:46px;padding:16px 38px;border:1px solid var(--ice);font-family:Montserrat;font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;transition:background .35s,color .35s}
   .btn:hover{background:var(--ice);color:var(--ink)}
 
@@ -288,6 +289,7 @@
         <a class="c-card" href="mailto:welmocreations@gmail.com"><small>Email</small><span>welmocreations@gmail.com</span></a>
         <a class="c-card" href="tel:+201020609296"><small>Phone</small><span>+20 102 060 9296</span></a>
         <a class="c-card" href="https://wa.me/201020609296" target="_blank" rel="noopener"><small>WhatsApp</small><span>Message me</span></a>
+        <a class="c-card" href="https://www.instagram.com/welmocreations/" target="_blank" rel="noopener"><small>Instagram</small><span>@welmocreations</span></a>
       </div>
       <a class="btn" href="mailto:welmocreations@gmail.com?subject=New%20case%20for%20Welmo">Start a project</a>
     </div>
